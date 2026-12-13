@@ -1,8 +1,8 @@
-# CUHK Digital Twin · 香港中文大學山城漫遊
+# CUHK Roam · 香港中文大學山城漫遊
 
 從馬料水的東鐵月台出發，越過未圓湖，沿著百萬大道走到圖書館。三個全景視角、十處地標、七條步行路線，均可在日間、黃昏和夜景中探索。
 
-[下載離線網頁](https://github.com/sxontheway/cuhk-digital-twin/releases/latest/download/CUHK-Digital-Twin.html) · [下載 1080p 60 fps 漫遊影片](https://github.com/sxontheway/cuhk-digital-twin/releases/latest/download/CUHK-Digital-Twin-1080p60.mp4) · [瀏覽截圖](preview/)
+[下載離線網頁](https://github.com/sxontheway/cuhk-roam/releases/latest/download/CUHK-Roam.html) · [下載 1080p 60 fps 漫遊影片](https://github.com/sxontheway/cuhk-roam/releases/latest/download/CUHK-Roam-1080p60.mp4) · [瀏覽截圖](preview/)
 
 ![山海全景](preview/campus.jpg)
 
@@ -59,7 +59,7 @@ npm test
 ```sh
 npm run film
 clang -fobjc-arc -O2 -framework Foundation -framework AVFoundation -framework CoreMedia -framework CoreVideo -framework ImageIO -framework CoreGraphics check/cinema.m -o check/cinema
-check/cinema CUHK-Digital-Twin-1080p60.mp4 2790 60
+check/cinema CUHK-Roam-1080p60.mp4 2790 60
 node check/decode.mjs
 ```
 

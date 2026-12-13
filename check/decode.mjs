@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 const b=await chromium.launch({channel:'chrome'})
 try{
  const p=await b.newPage({offline:true,viewport:{width:1536,height:864}})
- const file=pathToFileURL(resolve(process.env.MP4||"CUHK-Digital-Twin-1080p60.mp4")).toString()
+ const file=pathToFileURL(resolve(process.env.MP4||"CUHK-Roam-1080p60.mp4")).toString()
  await p.goto(file);await p.waitForFunction(()=>document.querySelector('video')?.readyState>=2)
  const data=await p.evaluate(async()=>{
   const v=document.querySelector('video');v.pause()
