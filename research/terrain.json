@@ -1,0 +1,16 @@
+{
+  "width": 619,
+  "height": 758,
+  "cell": 5,
+  "x0": -1337.7625213040199,
+  "y0": -1836.7715980890837,
+  "min": -0.1200000000000001,
+  "max": 359.26042163407055,
+  "seaLevel": 1.38,
+  "datum": "mPD (Hong Kong Principal Datum)",
+  "generated": "2026-07-13T04:21:14.039Z",
+  "sources": [
+    "Digital Terrain Model (5m grid) — Lands Department, HKSAR Government (DATA.GOV.HK), via Esri China (Hong Kong) elevation service",
+    "AWS Terrain Tiles (Mapzen terrarium; SRTM/ETOPO) for offshore fallback"
+  ]
+}

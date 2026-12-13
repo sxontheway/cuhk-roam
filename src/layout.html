@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<title>香港中文大學 · 山城漫遊 | CUHK III</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#201e35">
+<meta name="description" content="從未圓湖到合一亭，走進香港中文大學的十處風景。離線互動三維校園。">
+<link rel="icon" href="data:,">
+<style>/*style*/</style>
+</head>
+<body>
+<canvas id="view" aria-label="香港中文大學三維校園。拖動旋轉，滾輪縮放，右鍵拖動平移。" tabindex="0"></canvas>
+<canvas id="dissolve" aria-hidden="true" hidden></canvas>
+<div class="shade"></div>
+<div id="markers"><svg id="leaders" width="100%" height="100%"></svg></div>
+<header>
+<button id="brand" aria-label="香港中文大學，回到校園全景" title="校園全景">
+<svg viewBox="0 0 54 56" class="logo" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="27" cy="12" r="6.2" fill="currentColor" stroke="none"/>
+<path d="M5 44 5 12 11 9 11 39M49 44V12L43 9V39M15 36V6L20 4V32M39 36V6L34 4V32M2 16 13 20M41 20 52 16M12 12 23 16M31 16 42 12M5 31 15 28M39 28 49 31M2 47 27 29 52 47M8 49 27 36 46 49M15 51 27 43 39 51"/>
+</svg>
+<span>香港中文大學<small>CUHK <i></i> CAMPUS TOUR</small></span></button>
+<div class="pov glass modes" id="pov" aria-label="選擇機位">
+<button id="primary"></button>
+<button id="secondary"></button>
+<button id="walk" data-icon="foot" title="沿路步行" hidden>步行</button>
+<button id="aerial"></button>
+</div>
+<div class="tools">
+<div class="modes glass">
+<button data-day="0" data-icon="sun" aria-label="日間" title="日間" aria-pressed="true"><span>日間</span></button>
+<button data-day="1" data-icon="dusk" aria-label="黃昏" title="黃昏"><span>黃昏</span></button>
+<button data-day="2" data-icon="moon" aria-label="夜景" title="夜景"><span>夜景</span></button>
+</div>
+<button class="glass circle" id="labels" data-icon="pin" title="隱藏地標" aria-label="顯示地標" aria-pressed="true"></button>
+<button class="glass circle" id="full" data-icon="full" title="全螢幕" aria-label="全螢幕"></button>
+</div>
+</header>
+<div id="detail" hidden aria-live="polite">
+<div class="loc"><b id="ord"></b><span id="area"></span></div>
+<div class="name"><h1 id="title"></h1><span id="eng"></span></div>
+<p id="desc"></p>
+</div>
+<div class="aux">
+<button id="compass" class="glass" title="朝向正北" aria-label="朝向正北">
+<svg viewBox="0 0 60 60" fill="none">
+<circle cx="30" cy="30" r="26" stroke="#fff7" stroke-width="2.7" stroke-dasharray=".9 2.5"/>
+<circle cx="30" cy="30" r="20" stroke="#fff5" stroke-width=".65"/>
+<path d="M30 14 36 32 30 30 24 32Z" fill="#ffcf83"/><path d="M30 46 36 32 30 30 24 32Z" fill="#fff8ed"/>
+<text x="30" y="12" font-size="9" text-anchor="middle" fill="#fff" font-weight="bold" stroke="#252535" stroke-width="3" paint-order="stroke">N</text>
+</svg></button>
+<div class="credit"><button id="about" data-icon="info" title="操作及資料來源" aria-label="操作及資料來源"></button><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></div>
+</div>
+<nav class="glass" aria-label="漫遊視角">
+<button id="overview" data-icon="map" aria-pressed="true">校園全景</button>
+<button id="atlas" data-icon="grid" aria-haspopup="dialog">地標 <span class="count">10</span></button>
+<div class="switcher" hidden>
+<button data-icon="left" id="prev" aria-label="上一站" title="上一站"></button>
+<span id="pageNum"></span>
+<button data-icon="right" id="next" aria-label="下一站" title="下一站"></button>
+</div>
+<i></i>
+<button id="tour" data-icon="play" aria-pressed="false"><span>自動漫遊</span></button>
+<button data-icon="orbit" id="orbit" title="自動環繞" aria-label="自動環繞" aria-pressed="false"></button>
+</nav>
+<div class="glass" id="trackbar" hidden>
+<button id="legs" title="走路或停步">走路</button>
+<input aria-label="沿途位置" type="range" min="0" max="1000" value="0">
+<button data-icon="user" id="avatar" aria-label="顯示人物" title="顯示人物"></button>
+<button id="turnWalk" data-icon="turn" title="轉身">轉身</button></div>
+<div class="guide"><span data-icon="drag">拖動旋轉</span><span data-icon="wheel">滾輪縮放</span><span data-icon="move">右鍵平移</span><span data-icon="pointer">點擊地標進入</span></div>
+<div class="zoom">
+<button id="openAlbum" class="circle glass" data-icon="art" title="寬景原畫" aria-label="寬景原畫" aria-haspopup="dialog"><span>原畫</span></button>
+<button id="hideUI" class="circle glass" data-icon="eye" title="無介面觀景 (H)" aria-label="無介面觀景"></button>
+<button class="circle glass" id="reset" data-icon="reset" title="重設視角 (R)" aria-label="重設視角"></button>
+<div class="glass">
+<button id="plus" data-icon="plus" title="放大" aria-label="放大"></button>
+<i></i>
+<button id="minus" data-icon="minus" title="縮小" aria-label="縮小"></button>
+</div></div>
+<dialog id="chooser" class="glass">
+<div class="dhead"><div><small>EXPLORE CUHK</small><h2>山城十景</h2></div><button data-icon="close" data-close aria-label="關閉"></button></div>
+<div class="grid"></div>
+</dialog>
+<dialog id="album" aria-labelledby="painting">
+<div id="paper"><img draggable="false" id="print" alt=""></div>
+<div class="caption"><div><small id="plate"></small><h2 id="painting"></h2></div>
+<button data-close data-icon="close" title="關閉" aria-label="關閉"></button></div>
+<div class="albumFoot"><div class="modes glass">
+<button data-icon="left" id="lastPrint" aria-label="上一幅"></button>
+<button id="artScale" title="縮放畫面">100%</button>
+<button data-icon="right" id="nextPrint" aria-label="下一幅"></button></div>
+<button id="visit3d" class="glass" data-icon="map">到這裡看 3D</button></div>
+</dialog>
+<dialog id="info" class="glass">
+<div class="dhead"><div><small>CUHK CAMPUS TOUR</small><h2>山城漫遊</h2></div><button data-icon="close" data-close aria-label="關閉"></button></div>
+<p>點地標或從「山城十景」選景。拖動旋轉，滾輪或雙指縮放，右鍵或雙指平移。按 ← → 換站，R 重設視角，Esc 回到全景。自動漫遊會依次停留十站。按 H 隱藏介面，再點一下畫面便可還原。近景可拉遠或放大，切換至「環瞰」便能 360° 自由旋轉。大學站可在 A 出口及月台間切換。從百萬大道或仲門，選「惠園」可到圖書館新翼旁的水池。七處地標提供第一人稱步行路線。按人像圖示，可切換至第三人稱跟拍。沿路前進時可拖動視角，按 W / S 前後走，A / D 左右移動，按空格停步或繼續。亦可直接拖動進度桿，或點「轉身」沿原路返回。</p>
+<p>這是非官方的互動校園模型。主校園採用地形及樓宇輪廓資料，六座地標構件以 Blender 建模，使用 Cycles 烘焙環境遮蔽，其他景物依照片及航拍設計。為避免樹冠與建築遮擋，近景採用有限角度及光學變焦。地台、立面、植被及動態景物經過藝術處理，遠山按公開高程資料簡化，僅供漫遊。「原畫」收錄五幅以 AI 繪製的獨立插畫。三維場景的天空亦使用了 AI 繪製的雲層紋理。</p>
+<button id="motion" data-icon="pause"></button>
+<h3>地圖及建模參考</h3>
+<p>地標位置及外形參考 <a target="_blank" rel="noopener" href="https://www.cuhk.edu.hk/chinese/campus/cuhk-campus-map.html">中大校園地圖</a>、<a target="_blank" rel="noopener" href="https://www.na.cuhk.edu.hk/chinese-culture/cultural-landmarks/?lang=zh-hant">新亞書院文化地標</a>、<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=sXJ8grj3rzs">合一亭及未圓湖實拍</a>、<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=d1ApNJZrHRU">百萬大道航拍</a>及<a target="_blank" rel="noopener" href="https://60.cuhk.edu.hk/zh-hant/cuhks-then-and-now/">中大今昔</a>。</p>
+<p>大學站參考<a href="https://www.xiaohongshu.com/explore/6a6e057c0000000002003c00" target="_blank" rel="noopener">A 出口街景</a>及<a href="https://www.youtube.com/watch?v=uq7BgVXA6GE" target="_blank" rel="noopener">東鐵綫實拍</a>。亦參考了<a href="https://www.xiaohongshu.com/explore/681ac8f7000000002300dc6d" target="_blank" rel="noopener">中大航拍</a>、<a href="https://www.iso.cuhk.edu.hk/images/publication/archive/newsletter/455/original/8.jpg" target="_blank" rel="noopener">逸夫科學大樓</a>（<a target="_blank" rel="noopener" href="https://www.xiaohongshu.com/explore/6a51fd9c0000000011006053">坡道實拍</a> · <a target="_blank" rel="noopener" href="https://www.cpr.cuhk.edu.hk/tc/press/naming-ceremony-of-run-run-shaw-science-building-at-cuhk-held-today/">校方介紹</a>）、<a href="https://www.cuhk.edu.hk/ics/clrc/msr-chinese/yia1.jpg" target="_blank" rel="noopener">康本國際學術園</a>及<a href="https://www.surgery.cuhk.edu.hk/cuhkss2025/images/CUHKMC.png" target="_blank" rel="noopener">中大醫院</a>的照片。</p>
+<p>Contains data from DATA.GOV.HK — Lands Department, HKSAR Government. <a href="https://data.gov.hk/en-data/dataset/hk-landsd-openmap-5m-grid-dtm" target="_blank" rel="noopener">5 m DTM</a> &amp; iB1000 building heights via Esri China (Hong Kong). SRTM (NASA/USGS), ETOPO1 (NOAA) via AWS Terrain Tiles (including the Tolo Harbour surroundings). 3D rendering by Three.js r160. Data compression by fflate. Gate lettering adapted from LXGW WenKai TC Bold and Libre Baskerville (SIL OFL).</p>
+</dialog>
+<div id="loading"><div><small>CUHK · CAMPUS TOUR</small><b>山城漫遊</b><div id="status">正在載入三維校園…</div></div></div>
+<!--source-->
+</body></html>

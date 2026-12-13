@@ -1,0 +1,22 @@
+{
+  "name": "cuhk-digital-twin",
+  "version": "3.1.0",
+  "private": true,
+  "description": "香港中文大學 · 山城漫遊",
+  "scripts": {
+    "build": "node build.mjs",
+    "thumbs": "node check/thumb.mjs && node build.mjs",
+    "test": "node check/test.mjs && node check/features.mjs && node check/verify-garden.mjs",
+    "film": "node check/film.mjs"
+  },
+  "dependencies": {
+    "fflate": "0.8.4",
+    "three": "0.160.1"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
